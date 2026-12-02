@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    container_name: coffee-web-compose
+    ports:
+      - "8080:80"
+    networks:
+      - coffee-net
+    restart: unless-stopped
+
+  db-admin:
+    image: adminer:latest
+    container_name: coffee-adminer
+    ports:
+      - "8081:8080"
+    networks:
+      - coffee-net
+    depends_on:
+      - web
+
+networks:
+  coffee-net:
+    driver: bridge
