@@ -1,22 +1,39 @@
 services:
   web:
-    build: .
-    container_name: coffee-web-compose
+    image: nginx:alpine
+    container_name: coffee-web
     ports:
       - "8080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
     networks:
       - coffee-net
+
+  db:
+    image: postgres:15-alpine
+    container_name: coffee-db
     restart: unless-stopped
+    environment:
+      POSTGRES_DB: coffee_yard
+      POSTGRES_USER: barista
+      POSTGRES_PASSWORD: secretpassword
+    volumes:
+      - coffee-db-data:/var/lib/postgresql/data
+    networks:
+      - coffee-net
 
   db-admin:
     image: adminer:latest
     container_name: coffee-adminer
     ports:
       - "8081:8080"
+    depends_on:
+      - db
     networks:
       - coffee-net
-    depends_on:
-      - web
+
+volumes:
+  coffee-db-data:
 
 networks:
   coffee-net:
