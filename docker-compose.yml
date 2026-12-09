@@ -14,9 +14,9 @@ services:
     container_name: coffee-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: coffee_yard
-      POSTGRES_USER: barista
-      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - coffee-db-data:/var/lib/postgresql/data
     networks:
